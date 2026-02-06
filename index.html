@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Zeynep İçin Bir Sürpriz!</title>
+    <style>
+        body { 
+            background-color: #000; 
+            color: #ff0055; 
+            font-family: 'Courier New', Courier, monospace; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            justify-content: center; 
+            height: 100vh; 
+            margin: 0; 
+            overflow: hidden; 
+        }
+        #heart { 
+            white-space: pre; 
+            line-height: 10px; 
+            font-size: 10px; 
+            margin-bottom: 20px; 
+            color: red;
+        }
+        #text { 
+            text-align: center; 
+            max-width: 80%; 
+            font-size: 20px; 
+            min-height: 100px; 
+            color: #ff66aa;
+        }
+        .footer {
+            margin-top: 30px;
+            color: yellow;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div id="heart"></div>
+    <div id="text"></div>
+    <div id="footer" class="footer"></div>
+
+<script>
+const heartStr = `
+         ****** ******
+       ********** **********
+     ************* *************
+    *****************************
+    *****************************
+    *****************************
+     ***************************
+       ***********************
+         *******************
+           ***************
+             ***********
+               *******
+                 ***
+                  *`;
+
+// Senin düzenlediğin yeni mesaj
+const message = "Selammmm prensesss  Dünyanın en güçlü kızı kim tabikiii zeyneppp Ama senin neşen her zaman yerinde kalmalı kalsın Modunu düşürme, çünkü senin gülüşün benim için her şey. \n\nYazar: Berat";
+
+const footerText = "[Gülümsemeyi unutma!]";
+
+let i = 0;
+let j = 0;
+let k = 0;
+
+function drawHeart() {
+    if (i < heartStr.length) {
+        document.getElementById('heart').innerHTML += heartStr[i];
+        i++;
+        setTimeout(drawHeart, 5); // Kalp çizim hızı
+    } else {
+        typeWriter();
+    }
+}
+
+function typeWriter() {
+    if (j < message.length) {
+        let char = message[j];
+        if (char === "\n") {
+            document.getElementById('text').innerHTML += "<br>";
+        } else {
+            document.getElementById('text').innerHTML += char;
+        }
+        j++;
+        setTimeout(typeWriter, 50); // Yazı hızı
+    } else {
+        showFooter();
+    }
+}
+
+function showFooter() {
+    if (k < footerText.length) {
+        document.getElementById('footer').innerHTML += footerText[k];
+        k++;
+        setTimeout(showFooter, 50);
+    }
+}
+
+// Başlat
+drawHeart();
+</script>
+</body>
+</html>
